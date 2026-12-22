@@ -8,6 +8,10 @@ body {
     font-family: Arial, sans-serif;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 .container {
     min-height: 100vh;
     min-height: 100svh;
@@ -19,6 +23,7 @@ body {
     align-items: center;
     justify-content: space-around;
     gap: clamp(1.5rem, 5vw, 4rem);
+    overflow: hidden;
 }
 
 h1 {
@@ -113,6 +118,178 @@ h1:hover {
     height: auto;
 }
 
+.banner {
+    position: relative;
+    background-color: #890149;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+}
+
+.banner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.photos {
+    width: 100%;
+    min-height: 100vh;
+    padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 5vw, 4rem);
+    background: #F3F3E7;
+}
+
+.photos h2 {
+    margin-bottom: clamp(1.5rem, 4vw, 3rem);
+    color: #890149;
+    font-family: "Kaushan Script", cursive;
+    font-size: clamp(2.25rem, 6vw, 4.5rem);
+    font-weight: 400;
+    text-align: center;
+}
+
+.photos-container {
+    width: min(100%, 75rem);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.photos-container img {
+    width: 100%;
+    height: clamp(15rem, 31vw, 25rem);
+    display: block;
+    border-radius: clamp(0.75rem, 2vw, 1.25rem);
+    object-fit: cover;
+    box-shadow: 0 0.75rem 2.5rem rgba(75, 10, 43, 0.16);
+    transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.photos-container img:nth-child(1),
+.photos-container img:nth-child(6) {
+    grid-column: span 7;
+}
+
+.photos-container img:nth-child(2),
+.photos-container img:nth-child(5) {
+    grid-column: span 5;
+}
+
+.photos-container img:nth-child(3),
+.photos-container img:nth-child(4) {
+    grid-column: span 6;
+}
+
+.photos-container img:hover {
+    transform: translateY(-0.35rem);
+    box-shadow: 0 1.1rem 3rem rgba(75, 10, 43, 0.24);
+}
+
+@supports (animation-timeline: view()) {
+    .container h1 {
+        animation: parallax-up linear both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 100%;
+    }
+
+    .circle {
+        animation: parallax-down linear both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 100%;
+    }
+
+    .remarks p,
+    .remarks .background {
+        animation: parallax-fade linear both;
+        animation-timeline: view();
+        animation-range: entry 10% exit 90%;
+    }
+
+    .banner img {
+        width: 110%;
+        height: 120%;
+        margin: -10% -5%;
+        animation: parallax-banner linear both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 100%;
+    }
+
+    @keyframes parallax-up {
+        from {
+            transform: translateY(25%);
+        }
+
+        to {
+            transform: translateY(-25%);
+        }
+    }
+
+    @keyframes parallax-down {
+        from {
+            transform: translateY(-12%);
+        }
+
+        to {
+            transform: translateY(12%);
+        }
+    }
+
+    @keyframes parallax-fade {
+        from {
+            opacity: 0.35;
+            transform: translateY(12%);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(-12%);
+        }
+    }
+
+    @keyframes parallax-banner {
+        from {
+            transform: translateY(-8%);
+            scale: 1.08;
+        }
+
+        to {
+            transform: translateY(8%);
+            scale: 1.08;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .container h1,
+    .circle,
+    .remarks p,
+    .remarks .background,
+    .banner img {
+        animation: none !important;
+        transform: none !important;
+    }
+}
+
+@media (max-width: 900px) {
+    .photos-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .photos-container img,
+    .photos-container img:nth-child(n) {
+        grid-column: auto;
+        height: clamp(14rem, 48vw, 22rem);
+    }
+}
+
 @media (max-width: 700px) {
     .container {
         flex-direction: column;
@@ -132,5 +309,19 @@ h1:hover {
     .remarks {
         padding: 3rem 1.25rem;
         font-size: clamp(1.15rem, 4.5vw, 1.4rem);
+    }
+
+    .photos {
+        padding-inline: 1rem;
+    }
+
+    .photos-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .photos-container img,
+    .photos-container img:nth-child(n) {
+        height: clamp(18rem, 105vw, 30rem);
     }
 }
