@@ -11,6 +11,7 @@
         href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Mogra&family=Roboto:ital,wght@0,100..900;1,100..900&family=Science+Gothic:wght@100..900&family=Sen:wght@400..800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -47,14 +48,24 @@
     <div class="photos">
         <h2>more of Eva</h2>
         <div class="photos-container">
-            <img src="img/eva_1.JPG" alt="Eva smiling">
+            <img src="img/eva_1.JPG" alt="Eva portrait">
             <img src="img/eva4.JPG" alt="Eva portrait">
-            <img src="img/eva3.jpg" alt="Eva with friends">
+            <img src="img/eva3.jpg" alt="Eva portrait">
             <img src="img/eva5.JPG" alt="Eva portrait">
-            <img src="img/eva6.jpg" alt="Eva celebrating">
-            <img src="img/eva2.JPG" alt="Eva birthday memory">
+            <img src="img/eva6.jpg" alt="Eva portrait">
+            <img src="img/eva2.JPG" alt="Eva portrait">
         </div>
     </div>
+
+    <dialog class="photo-viewer" aria-label="Full photo view">
+        <button class="photo-viewer-close" type="button" aria-label="Close photo">&times;</button>
+        <button class="photo-viewer-nav photo-viewer-prev" type="button" aria-label="Previous photo">&#8249;</button>
+        <figure>
+            <img src="" alt="">
+            <figcaption></figcaption>
+        </figure>
+        <button class="photo-viewer-nav photo-viewer-next" type="button" aria-label="Next photo">&#8250;</button>
+    </dialog>
 
 </body>
 
