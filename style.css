@@ -1,0 +1,136 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+    padding: clamp(1.5rem, 5vw, 4rem);
+    background-color: #890149;
+    color: #F3F3E7;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+h1 {
+    font-family: "Kaushan Script", cursive;
+    font-weight: 400;
+    font-size: clamp(2.5rem, 7vw, 6.25rem);
+    text-align: center;
+}
+
+h1:hover {
+    text-shadow: 0 0 20px #f3f3e7;
+}
+
+.circle {
+    position: relative;
+    flex: 0 0 auto;
+    width: clamp(230px, 33vw, 400px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    box-shadow: #f3f3e7 0 0 20px 10px;
+    background-color: #890149;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.circle:hover {
+    transform: rotate(360deg);
+}
+
+.kasie,
+.hearts {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.kasie img,
+.hearts img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.kasie img {
+    object-fit: cover;
+}
+
+.hearts img {
+    object-fit: contain;
+}
+
+.remarks {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+    padding: clamp(2rem, 7vw, 5rem) clamp(1.25rem, 6vw, 4rem);
+    background-color: #F3F3E7;
+    color: #890149;
+    font-family: "Kaushan Script", cursive;
+    font-weight: 400;
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(1.25rem, 3vw, 2rem);
+    overflow: hidden;
+}
+
+.remarks p {
+    position: relative;
+    width: min(100%, 55rem);
+    text-align: center;
+}
+
+.background {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.25;
+    pointer-events: none;
+}
+
+.background img {
+    display: block;
+    width: clamp(180px, 30vw, 360px);
+    height: auto;
+}
+
+@media (max-width: 700px) {
+    .container {
+        flex-direction: column;
+        justify-content: center;
+        gap: clamp(2rem, 8vh, 3.5rem);
+        padding: 2rem 1.25rem;
+    }
+
+    h1 {
+        font-size: clamp(2rem, 10vw, 3.5rem);
+    }
+
+    .circle {
+        width: min(78vw, 360px);
+    }
+
+    .remarks {
+        padding: 3rem 1.25rem;
+        font-size: clamp(1.15rem, 4.5vw, 1.4rem);
+    }
+}
