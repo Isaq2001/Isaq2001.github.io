@@ -19,6 +19,8 @@ function showPhoto(index) {
 }
 
 function openPhoto(index) {
+    if (!photoViewer) return;
+
     showPhoto(index);
 
     if (typeof photoViewer.showModal === "function") {
@@ -31,6 +33,8 @@ function openPhoto(index) {
 }
 
 function closePhoto() {
+    if (!photoViewer) return;
+
     if (typeof photoViewer.close === "function") {
         photoViewer.close();
     } else {
