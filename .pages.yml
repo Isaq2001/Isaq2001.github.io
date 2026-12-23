@@ -1,0 +1,39 @@
+media:
+  name: photos
+  label: Photos
+  icon: Image01
+  input: img
+  output: /img
+  categories: [image]
+  rename: safe
+
+content:
+  - name: homepage
+    label: Homepage
+    icon: Browser
+    type: file
+    path: index.html
+    format: code
+    operations:
+      create: false
+      delete: false
+
+  - name: styles
+    label: Styles
+    icon: Css
+    type: file
+    path: style.css
+    format: code
+    operations:
+      create: false
+      delete: false
+
+  - name: scripts
+    label: JavaScript
+    icon: Code
+    type: file
+    path: script.js
+    format: code
+    operations:
+      create: false
+      delete: false
